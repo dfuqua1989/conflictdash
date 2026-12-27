@@ -25,6 +25,14 @@ export interface Briefing {
 
 export const BRIEFINGS: Briefing[] = [
   {
+    date: "2026-12-27",
+    title: "Kyiv hit as Christmas pause ends; Israel’s new government and a stalled Gulf",
+    lede: "Strikes on Kyiv resumed as soon as the Christmas pause ended on Dec 25. Israel has a new prime minister, Gadi Eisenkot, but killings in Gaza continue. Hormuz remains closed to most shipping, with Brent at $90.80. Pakistan and Afghanistan are trading strikes again, and Sudan reports RSF fighters crossing from Ethiopia.",
+    body: "Reporting checked to Dec 26, 2026. Ukraine: the first of three planned holiday pauses expired at 23:01 Kyiv time on Dec 25, and missiles and drones hit Kyiv soon after, killing one and wounding 13 according to officials. The General Staff puts Russian losses at 1,705,641. Gaza: counts for Dec 26 differ, from at least four killed (AP via NPR, AFP) to nine (Reuters) and ten (a separate AP report), so no single figure is given. AP puts deaths since the October 2025 truce at 1,820 or more. Iran: UKMTO verified at least 174 Hormuz transits in the week to Dec 16, about 80% below normal. Iran’s claim that four tankers hit mines on Dec 26 is unverified. South Asia: Afghan officials say Pakistani strikes killed at least 12 in Paktika on Dec 23, and Kabul claimed a reply that Islamabad denies. Africa: Sudan’s army is fighting RSF units it says came from Ethiopia, and Congo’s talks with the Kabila-led rebels are stalled. Asia: the $14B Taiwan arms package remains on hold after the Dec 15 Trump–Xi dinner. Americas: Venezuela has no election date, Haiti’s vote has moved to July 2027 and Cuba faces another evening shortfall of 1,260 MW. Belarus and cyber were not re-researched.",
+    watch: "The two remaining holiday pauses in Ukraine; any Israeli move alongside the US blockade of Iran; a decision on the Taiwan arms package; the US–China trade truce date of Jan 10; and further Pakistani or Afghan strikes.",
+    theaters: ["Ukraine","Iran","Strait of Hormuz","Israel","Taiwan","China","India-Pakistan","Sudan"],
+  },
+  {
     date: "2026-11-01",
     title: "Ukraine’s General Staff puts Russian losses at about 1,588,170 (+1,670) as of Oct 31, per…",
     lede: "Ukraine’s General Staff puts Russian losses at about 1,588,170 (+1,670) as of Oct 31, per the Ministry of Defence of Ukraine, and ISW says a humanitarian mission in occupied Kherson Oblast was completed under the Oleshky ceasefire. Al Jazeera reports Iran’s foreign minister says Tehran has a two-day plan with Qatari mediators to reopen Hormuz if the US meets its conditions; Trump says talks are going fine but he is in no hurry.",
