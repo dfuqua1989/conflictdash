@@ -10,7 +10,7 @@ const SECTION_META: Record<string, { title: string; description: string }> = {
   ukraine: {
     title: "Ukraine War — Losses & Frontline",
     description:
-      "Live analysis of the Ukraine war: Russian losses, frontline movement, air defense, deep strikes, manpower, and diplomacy — updated regularly.",
+      "Live analysis of the Ukraine war: Russian losses, frontline movement, deep strikes, the Russian economy, and diplomacy — updated regularly.",
   },
   dronewar: {
     title: "Drone War — Strikes & Intercepts",
@@ -30,7 +30,7 @@ const SECTION_META: Record<string, { title: string; description: string }> = {
   gaza: {
     title: "Gaza, Lebanon & the Levant",
     description:
-      "Live tracking of Gaza's ceasefire, the Lebanon front, Syria's transition, and the humanitarian and governance crises across the Levant.",
+      "Live tracking of Gaza's ceasefire, the Lebanon front, Syria's transition, and the humanitarian crisis across the Levant.",
   },
   scs: {
     title: "South China Sea & Taiwan",
