@@ -10,7 +10,7 @@ const SECTION_META: Record<string, { title: string; description: string }> = {
   ukraine: {
     title: "Ukraine War — Losses & Frontline",
     description:
-      "Live analysis of the Ukraine war: Russian losses, frontline movement, air defense, deep strikes, manpower, and diplomacy — updated twice daily.",
+      "Live analysis of the Ukraine war: Russian losses, frontline movement, air defense, deep strikes, manpower, and diplomacy — updated regularly.",
   },
   dronewar: {
     title: "Drone War — Strikes & Intercepts",

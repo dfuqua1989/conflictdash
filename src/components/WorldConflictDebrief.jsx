@@ -475,7 +475,7 @@ function MultiTrendTooltip({active,payload,label,t}){
 function useCountdown(target){const[text,setText]=useState("");useEffect(()=>{if(!target||isNaN(target.getTime())){setText("");return;}const tick=()=>{const ms=target.getTime()-Date.now();if(ms<=0){setText("ELAPSED");return;}const d=Math.floor(ms/86400000),h=Math.floor((ms%86400000)/3600000),m=Math.floor((ms%3600000)/60000);setText(`D-${d} · ${h}h ${m}m`);};tick();const id=setInterval(tick,60000);return()=>clearInterval(id);},[target]);return text;}
 
 const MONTHS={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
-const BUILD_NUMBER=312;
+const BUILD_NUMBER=316;
 function parseNewsDate(s){if(!s)return null;const m=s.match(/([A-Z][a-z]{2})\s+(\d{1,2}),\s+(\d{4})/);if(m)return new Date(Date.UTC(+m[3],MONTHS[m[1]],+m[2]));const m2=s.match(/([A-Z][a-z]{2})\s+(\d{4})/);if(m2)return new Date(Date.UTC(+m2[2],MONTHS[m2[1]],1));return null;}
 const TIMELINE=[...DEADLINES.map(d=>({...d})),...POLITICAL_CALENDAR.map(p=>({icon:p.icon||"\ud83d\uddd3\ufe0f",date:p.date,label:p.label,desc:p.note,color:p.color,status:p.status,target:parseNewsDate(p.date)}))].filter(x=>!x.target||(REPORT_NOW-x.target)<=120*864e5).sort((a,b)=>{const at=a.target?+a.target:null,bt=b.target?+b.target:null,now=+REPORT_NOW;const rank=x=>x==null?2:(x>=now?0:1);const ra=rank(at),rb=rank(bt);if(ra!==rb)return ra-rb;if(ra===0)return at-bt;if(ra===1)return bt-at;return 0;});
 const NEWS_MAX_AGE_DAYS=14;
@@ -997,11 +997,11 @@ function ArsenalTab({t}){
 }
 function SouthernFrontTab({t}){const[sub,setSub]=useState("crimea");return <div><div style={{display:"flex",gap:6,marginBottom:12,flexWrap:"wrap"}}>{[{id:"crimea",label:"🏴 Crimea"},{id:"blacksea",label:"🌊 Black Sea"},].map(o=><button key={o.id} onClick={()=>setSub(o.id)} style={{padding:"4px 12px",fontSize:11,borderRadius:14,cursor:"pointer",fontFamily:FONT,fontWeight:700,background:sub===o.id?"#5b8ec8":"none",color:sub===o.id?"#fff":t.sub,border:`1px solid ${sub===o.id?"#5b8ec8":t.border}`}}>{o.label}</button>)}</div>{sub==="crimea"&&<CrimeaTab t={t}/>}{sub==="blacksea"&&<BlackSeaTab t={t}/>}</div>;}
 
-function StrikeWarTab({t}){const[sub,setSub]=useState("strikes");return <div><div style={{display:"flex",gap:6,marginBottom:12,flexWrap:"wrap"}}>{[{id:"strikes",label:"💥 Deep Strikes"},{id:"airdef",label:"🛡️ Air Defense"},].map(o=><button key={o.id} onClick={()=>setSub(o.id)} style={{padding:"4px 12px",fontSize:11,borderRadius:14,cursor:"pointer",fontFamily:FONT,fontWeight:700,background:sub===o.id?"#5b8ec8":"none",color:sub===o.id?"#fff":t.sub,border:`1px solid ${sub===o.id?"#5b8ec8":t.border}`}}>{o.label}</button>)}</div>{sub==="strikes"&&<StrikesTab t={t}/>}{sub==="airdef"&&<AirDefTab t={t}/>}</div>;}
+function StrikeWarTab({t}){const[sub,setSub]=useState("strikes");return <div><div style={{display:"flex",gap:6,marginBottom:12,flexWrap:"wrap"}}>{[{id:"strikes",label:"💥 Deep Strikes"},{id:"airdef",label:"🛡️ Air Defense"},].map(o=><button key={o.id} onClick={()=>setSub(o.id)} style={{padding:"4px 12px",fontSize:11,borderRadius:14,cursor:"pointer",fontFamily:FONT,fontWeight:700,background:sub===o.id?"#5b8ec8":"none",color:sub===o.id?"#fff":t.sub,border:`1px solid ${sub===o.id?"#5b8ec8":t.border}`}}>{o.label}</button>)}</div>{sub==="strikes"&&<><StrikesTab t={t}/><FullLog t={t} events={UA_BATTLE_EVENTS} label="Strike and loss reports"/></>}{sub==="airdef"&&<AirDefTab t={t}/>}</div>;}
 
 function DiploAlliesTab({t}){const[sub,setSub]=useState("diplomacy");return <div><div style={{display:"flex",gap:6,marginBottom:12,flexWrap:"wrap"}}>{[{id:"diplomacy",label:"🗣️ Diplomacy"},{id:"nato",label:"🤝 NATO & Allies"},].map(o=><button key={o.id} onClick={()=>setSub(o.id)} style={{padding:"4px 12px",fontSize:11,borderRadius:14,cursor:"pointer",fontFamily:FONT,fontWeight:700,background:sub===o.id?"#5b8ec8":"none",color:sub===o.id?"#fff":t.sub,border:`1px solid ${sub===o.id?"#5b8ec8":t.border}`}}>{o.label}</button>)}</div>{sub==="diplomacy"&&<DiplomacyTab t={t}/>}{sub==="nato"&&<NATOTab t={t}/>}</div>;}
 
-function DiplomacyTab({t}){const[open,setOpen]=useState(null);const TRACKS=[{label:"🇹🇷 Turkish ceasefire push",status:"BLOCKED",color:"#ef4444",text:"Rejected by Moscow outright pre-summit, freezing the only comprehensive-ceasefire track."},{label:"🇺🇸 Trump-Zelensky channel",status:"ACTIVE",color:"#22c55e",text:"Witkoff and Kushner met Putin for ~3 hours in Moscow Sep 5, then held talks in Kyiv Sep 6 that Zelensky called substantive, with the envoys pushing for US-Russia-Ukraine trilateral talks. Trump claimed Sep 14 that both sides had agreed to halt energy strikes; Kyiv made that conditional on verified Russian compliance, Moscow never confirmed, and strikes resumed within a day. Zelensky and Trump met for about 40 minutes on the UNGA sidelines Sep 22: Zelensky said Ukraine is ready for a reciprocal energy ceasefire ‘in any format’ and Washington agreed to relay it to Moscow; the US is also pushing to reopen the Black Sea grain corridor and for trilateral talks, starting with technical teams (Abu Dhabi floated). Putin’s envoy Dmitriev met Witkoff and Kushner in New York Sep 24, per CNN, though Peskov said the same day there is no prospect of a high-level meeting. On Sep 25 Zelensky said Trump had made a ‘final decision’ to license Patriot production in Ukraine, that details of US-proposed trilateral technical talks (possibly in the UAE) should be settled within ten days, and that he had asked Trump to press Xi on Putin but had no feedback yet — Kyiv Independent, Meduza, Axios, Kyiv Post, CNN, AP. Zelensky said Kyiv is waiting for a US-proposed date for the UAE technical talks, and the Kremlin said it was ‘too early’ to discuss Putin attending the Miami G20; asked about the Patriot licence Sep 26, Trump declined to confirm it, saying ‘I want him to settle with Putin, and I want Putin to settle with him’ — Kyiv Post, CNN. Later Sep 26 Zelensky cited intelligence that Russia plans $12 billion of jet-drone spending in 2027 as proof ‘the Russians are not preparing to stop their war, at least for now’ — RFE/RL, Kyiv Independent. On Oct 4 Zelensky said Washington is in contact with both sides and proposing a technical-level trilateral meeting by the end of October (talks were held in Abu Dhabi in November instead), with an energy-infrastructure ceasefire and the Black Sea grain corridor on the agenda; he said Ukraine is ready, that Russia has shown no sign of pausing energy strikes, and that Trump privately doubts Putin will accept an energy truce before winter. The NYT reported Oct 3 that US envoys have discussed a multi-billion-dollar deal for Lukoil’s refineries, oil fields and filling stations, which Putin raised on Sep 5 — Kyiv Independent."},{label:"🇺🇸🇷🇺 Rubio-Lavrov Manila channel",status:"OPENED",color:"#eab308",text:"35-minute Jul 23 meeting produced no breakthrough but marked the first substantive direct US-Russia contact on Ukraine in months; Bloomberg reports Putin has since dropped territorial-concession offers entirely. They met again at the UN Sep 23, after which Rubio said ‘both sides have expressed interest in some limited ceasefire that involves grain and energy’ and confirmed Putin has been invited to December’s G20 summit in Miami — Reuters, Al Jazeera."},{label:"🔄 Prisoner swaps",status:"DELIVERING",color:"#22c55e",text:"Istanbul-framework exchanges keep working through backlogs — the only track with an unbroken 2026 record."},{label:"💰 Sanctions-relief sequencing",status:"UNTESTED",color:"#eab308",text:"West ties relief to verified withdrawal; Russia demands relief first — no mechanism agreed. EU adopted its 21st sanctions package Jul 23, freezing the oil price cap through Jul 2027, and a 22nd is in preparation, though von der Leyen has said enforcement of existing sanctions matters more than new ones and member states aim to add 1,600+ listings in October — Euronews; Trump signed the Graham Sanctioning Russia and Iran Act Sep 18, authorizing tariffs up to 100% on top buyers of Russian oil and gas; the tariffs are discretionary, and Zelensky urged at UNGA that they be used if Putin escalates; as of Sep 25 they had not been applied, per AP. On Sep 22 the EU renewed its individual Russia listings but delisted Usmanov and Fridman."},{label:"🇷🇺 Moscow's posture",status:"MAXIMALIST",color:"#ef4444",text:"Territorial recognition plus NATO renunciation remain preconditions; Kremlin now treats the Anchorage understandings as void. Lavrov said at the UN Sep 23 that Russia will not pause its ‘special military operation,’ and Peskov said Sep 24 that conditions for negotiations are not in place and there is no prospect of a high-level meeting — Al Jazeera, Kyiv Post. In his Sep 26 General Assembly address Lavrov said ‘Europe is making every effort to hamper a peace settlement and disrupt potential negotiations’ and accused the West of helping Kyiv target civilians — TASS. On Oct 3 Russia’s Foreign Ministry stated that long-range drone and missile strikes on Ukraine will continue, per ISW."}];return <div><Hero t={t} style={{borderLeft:"4px solid #8b5cf6"}}><div style={{fontSize:11,color:"rgba(255,255,255,.4)",textTransform:"uppercase",letterSpacing:".08em",marginBottom:10}}>🗣️ Peace Talks — Current Status</div><Grid2 t={t} items={[{val:"STALLED",label:"Overall status",color:"#ef4444",vs:20},{val:"Sep 24",label:"Most recent contact",sub:"Dmitriev–Witkoff/Kushner in New York; Rubio–Lavrov Sep 23; US now proposing a technical-level trilateral by end of October",color:"#5b8ec8",vs:15},{val:"Constructive",label:"Military track",color:"#22c55e",vs:15},{val:"STUCK",label:"Political track",color:"#ef4444",vs:15}]}/></Hero><ST color="#22c55e" t={t}>📋 Track Status Board</ST><Card t={t}><div style={{padding:"11px 14px"}}>{TRACKS.map((tr,i,a)=><div key={i} style={{marginBottom:i<a.length-1?8:0,paddingBottom:i<a.length-1?8:0,borderBottom:i<a.length-1?`.5px solid ${t.sep}`:0}}><div style={{display:"flex",justifyContent:"space-between",marginBottom:2}}><span style={{fontSize:12.5,fontWeight:700,color:t.text}}>{tr.label}</span><span style={{fontSize:10,fontWeight:800,color:tr.color}}>{tr.status}</span></div><div style={{fontSize:11.5,color:t.sub,lineHeight:1.5}}>{tr.text}</div></div>)}</div></Card><ST color="#8b5cf6" t={t}>⚖️ Negotiating Positions</ST>{TALKS.map(pos=><Card key={pos.label} t={t} style={{borderLeft:`4px solid ${pos.color}`,marginBottom:10}}><div style={{padding:"11px 14px",cursor:"pointer"}} onClick={()=>setOpen(open===pos.label?null:pos.label)}><div style={{display:"flex",alignItems:"center",gap:8}}><span style={{fontSize:22}}>{pos.flag}</span><span style={{fontSize:14,fontWeight:800,color:t.text,flex:1}}>{pos.label}</span><span style={{fontSize:14,color:t.sub}}>{open===pos.label?"▲":"▼"}</span></div></div>{open===pos.label&&<div style={{padding:"0 14px 14px"}}>{pos.points.map((pt,i)=><div key={i} style={{display:"flex",gap:8,marginBottom:6,fontSize:12.5,color:t.sub,lineHeight:1.5}}><span style={{color:pos.color,fontWeight:700,flexShrink:0}}>▸</span>{pt}</div>)}<div style={{fontSize:11.5,color:t.sub,background:`${pos.color}09`,border:`1px solid ${pos.color}18`,borderRadius:6,padding:"8px 10px",lineHeight:1.5,marginTop:8,fontStyle:"italic"}}>{pos.assessment}</div></div>}</Card>)}<EventsTimeline t={t} events={EVENTS.ukraine} label="Diplomatic Timeline"/></div>;}
+function DiplomacyTab({t}){const[open,setOpen]=useState(null);const TRACKS=[{label:"🇹🇷 Turkish ceasefire push",status:"BLOCKED",color:"#ef4444",text:"Rejected by Moscow outright pre-summit, freezing the only comprehensive-ceasefire track."},{label:"🇺🇸 Trump-Zelensky channel",status:"ACTIVE",color:"#22c55e",text:"Witkoff and Kushner met Putin for ~3 hours in Moscow Sep 5, then held talks in Kyiv Sep 6 that Zelensky called substantive, with the envoys pushing for US-Russia-Ukraine trilateral talks. Trump claimed Sep 14 that both sides had agreed to halt energy strikes; Kyiv made that conditional on verified Russian compliance, Moscow never confirmed, and strikes resumed within a day. Zelensky and Trump met for about 40 minutes on the UNGA sidelines Sep 22: Zelensky said Ukraine is ready for a reciprocal energy ceasefire ‘in any format’ and Washington agreed to relay it to Moscow; the US is also pushing to reopen the Black Sea grain corridor and for trilateral talks, starting with technical teams (Abu Dhabi floated). Putin’s envoy Dmitriev met Witkoff and Kushner in New York Sep 24, per CNN, though Peskov said the same day there is no prospect of a high-level meeting. On Sep 25 Zelensky said Trump had made a ‘final decision’ to license Patriot production in Ukraine, that details of US-proposed trilateral technical talks (possibly in the UAE) should be settled within ten days, and that he had asked Trump to press Xi on Putin but had no feedback yet — Kyiv Independent, Meduza, Axios, Kyiv Post, CNN, AP. Zelensky said Kyiv is waiting for a US-proposed date for the UAE technical talks, and the Kremlin said it was ‘too early’ to discuss Putin attending the Miami G20; asked about the Patriot licence Sep 26, Trump declined to confirm it, saying ‘I want him to settle with Putin, and I want Putin to settle with him’ — Kyiv Post, CNN. Later Sep 26 Zelensky cited intelligence that Russia plans $12 billion of jet-drone spending in 2027 as proof ‘the Russians are not preparing to stop their war, at least for now’ — RFE/RL, Kyiv Independent. On Oct 4 Zelensky said Washington is in contact with both sides and proposing a technical-level trilateral meeting by the end of October (talks were held in Abu Dhabi in November instead), with an energy-infrastructure ceasefire and the Black Sea grain corridor on the agenda; he said Ukraine is ready, that Russia has shown no sign of pausing energy strikes, and that Trump privately doubts Putin will accept an energy truce before winter. The NYT reported Oct 3 that US envoys have discussed a multi-billion-dollar deal for Lukoil’s refineries, oil fields and filling stations, which Putin raised on Sep 5 — Kyiv Independent."},{label:"🇺🇸🇷🇺 Rubio-Lavrov Manila channel",status:"OPENED",color:"#eab308",text:"35-minute Jul 23 meeting produced no breakthrough but marked the first substantive direct US-Russia contact on Ukraine in months; Bloomberg reports Putin has since dropped territorial-concession offers entirely. They met again at the UN Sep 23, after which Rubio said ‘both sides have expressed interest in some limited ceasefire that involves grain and energy’ and confirmed Putin has been invited to December’s G20 summit in Miami — Reuters, Al Jazeera."},{label:"🔄 Prisoner swaps",status:"DELIVERING",color:"#22c55e",text:"Istanbul-framework exchanges keep working through backlogs — the only track with an unbroken 2026 record."},{label:"💰 Sanctions-relief sequencing",status:"UNTESTED",color:"#eab308",text:"West ties relief to verified withdrawal; Russia demands relief first — no mechanism agreed. EU adopted its 21st sanctions package Jul 23, freezing the oil price cap through Jul 2027, and a 22nd is in preparation, though von der Leyen has said enforcement of existing sanctions matters more than new ones and member states aim to add 1,600+ listings in October — Euronews; Trump signed the Graham Sanctioning Russia and Iran Act Sep 18, authorizing tariffs up to 100% on top buyers of Russian oil and gas; the tariffs are discretionary, and Zelensky urged at UNGA that they be used if Putin escalates; as of Sep 25 they had not been applied, per AP. On Sep 22 the EU renewed its individual Russia listings but delisted Usmanov and Fridman."},{label:"🇷🇺 Moscow's posture",status:"MAXIMALIST",color:"#ef4444",text:"Territorial recognition plus NATO renunciation remain preconditions; Kremlin now treats the Anchorage understandings as void. Lavrov said at the UN Sep 23 that Russia will not pause its ‘special military operation,’ and Peskov said Sep 24 that conditions for negotiations are not in place and there is no prospect of a high-level meeting — Al Jazeera, Kyiv Post. In his Sep 26 General Assembly address Lavrov said ‘Europe is making every effort to hamper a peace settlement and disrupt potential negotiations’ and accused the West of helping Kyiv target civilians — TASS. On Oct 3 Russia’s Foreign Ministry stated that long-range drone and missile strikes on Ukraine will continue, per ISW."}];return <div><Hero t={t} style={{borderLeft:"4px solid #8b5cf6"}}><div style={{fontSize:11,color:"rgba(255,255,255,.4)",textTransform:"uppercase",letterSpacing:".08em",marginBottom:10}}>🗣️ Peace Talks — Current Status</div><Grid2 t={t} items={[{val:"STALLED",label:"Overall status",color:"#ef4444",vs:20},{val:"Dec 16",label:"Most recent contact",sub:"Witkoff and Kushner attended the prisoner exchange in Belarus",color:"#5b8ec8",vs:15},{val:"Constructive",label:"Military track",color:"#22c55e",vs:15},{val:"STUCK",label:"Political track",color:"#ef4444",vs:15}]}/></Hero><ST color="#22c55e" t={t}>📋 Track Status Board</ST><Card t={t}><div style={{padding:"11px 14px"}}>{TRACKS.map((tr,i,a)=><div key={i} style={{marginBottom:i<a.length-1?8:0,paddingBottom:i<a.length-1?8:0,borderBottom:i<a.length-1?`.5px solid ${t.sep}`:0}}><div style={{display:"flex",justifyContent:"space-between",marginBottom:2}}><span style={{fontSize:12.5,fontWeight:700,color:t.text}}>{tr.label}</span><span style={{fontSize:10,fontWeight:800,color:tr.color}}>{tr.status}</span></div><div style={{fontSize:11.5,color:t.sub,lineHeight:1.5}}>{tr.text}</div></div>)}</div></Card><ST color="#8b5cf6" t={t}>⚖️ Negotiating Positions</ST>{TALKS.map(pos=><Card key={pos.label} t={t} style={{borderLeft:`4px solid ${pos.color}`,marginBottom:10}}><div style={{padding:"11px 14px",cursor:"pointer"}} onClick={()=>setOpen(open===pos.label?null:pos.label)}><div style={{display:"flex",alignItems:"center",gap:8}}><span style={{fontSize:22}}>{pos.flag}</span><span style={{fontSize:14,fontWeight:800,color:t.text,flex:1}}>{pos.label}</span><span style={{fontSize:14,color:t.sub}}>{open===pos.label?"▲":"▼"}</span></div></div>{open===pos.label&&<div style={{padding:"0 14px 14px"}}>{pos.points.map((pt,i)=><div key={i} style={{display:"flex",gap:8,marginBottom:6,fontSize:12.5,color:t.sub,lineHeight:1.5}}><span style={{color:pos.color,fontWeight:700,flexShrink:0}}>▸</span>{pt}</div>)}<div style={{fontSize:11.5,color:t.sub,background:`${pos.color}09`,border:`1px solid ${pos.color}18`,borderRadius:6,padding:"8px 10px",lineHeight:1.5,marginTop:8,fontStyle:"italic"}}>{pos.assessment}</div></div>}</Card>)}<KeyTimeline t={t} events={UA_DIPLO_EVENTS} keys={KEY_EVENTS.ukraine} label="Diplomatic turning points, 2026"/></div>;}
 
 function CrimeaTab({t}){return <div><Hero t={t} style={{borderLeft:"4px solid #ef4444"}}><div style={{fontSize:11,color:"rgba(255,255,255,.4)",textTransform:"uppercase",letterSpacing:".08em",marginBottom:10}}>🏴 OPERATION LOGISTICS LOCKDOWN — SIEGE OF CRIMEA</div><Grid2 t={t} items={[{val:"RATIONED",label:"Civilian fuel sales",sub:"20L cap, 2-hr windows, odd-even plates (Sep 3)",color:"#ef4444"},{val:"↓71%",label:"R-280 highway traffic",sub:"vs pre-blockade baseline (Jun 21)",color:"#ef4444"},{val:"80% cancelled",label:"Jun 2026 tourism",sub:"Summer season collapsed",color:"#f97316",vs:16},{val:"~25%",label:"BSF battle space",sub:"Down from 60% pre-war",color:"#f97316"},{val:"DECLARED",label:"Crimea state of emergency",sub:"Fuel · water · power failures since Jun 27",color:"#ef4444"}]}/></Hero><CrimeaBlackSeaMap t={t} mode="crimea"/><ST color="#ef4444" t={t}>🗺️ Supply Routes Status</ST>{CRIMEA_ROUTES.map(r=><Card key={r.name} t={t} style={{borderLeft:`4px solid ${r.color}`}}><div style={{padding:"11px 14px"}}><div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:5}}><div style={{fontSize:13,fontWeight:700,color:t.text}}>{r.name}</div><Pill label={r.statusLabel} color={r.color}/></div><div style={{fontSize:12,color:t.sub,lineHeight:1.55}}>{r.detail}</div></div></Card>)}<ST color="#ef4444" t={t}>🔀 Adapting Under Pressure</ST><Card t={t} style={{borderLeft:"4px solid #f97316"}}><div style={{padding:"11px 14px"}}><div style={{fontSize:12,color:t.sub,lineHeight:1.6}}>Russian forces are restructuring fuel logistics rather than accepting the blockade at face value, per the Atesh partisan network: convoys are now routed by rail from more remote Russian regions to avoid the refineries and depots Ukraine has been hitting — a longer, costlier supply chain that raises fuel prices at Crimean stations even as it partially evades interdiction. Russia has also avoided forming large fuel stockpiles on the peninsula given the standing threat of further strikes, per the same reporting.</div></div></Card></div>;}
 
@@ -1281,6 +1281,47 @@ function ScrubTimeline({t,events}){
     </div>
   </Card>;
 }
+
+// Build 316: turning points shown by default; the full log sits behind a button. [event id, short label, one-line summary]
+const KEY_EVENTS={
+  iran:[[1,"War begins","US-led strikes hit Natanz, Fordow and Isfahan. Iran closes the Strait of Hormuz."],
+    [2,"Double blockade","About 2,000 vessels are stranded as Iran shuts Hormuz and the US blockades Iran."],
+    [5,"Islamabad MoU signed","Hormuz reopens on Jun 14; Pakistan then brokers a 60-day negotiating window."],
+    [10,"Trump calls the MoU ‘over’","Iran claims strikes on 85 US sites in Bahrain and Kuwait; Trump orders more strikes."],
+    [14,"US blockade takes effect","It covers Iran’s entire coastline. Tehran says it has no commitments left."],
+    [19,"Three US troops confirmed dead","CENTCOM confirms the toll from the strike in Jordan."],
+    [27,"MoU window expires","No framework, extension or stated consequence."],
+    [51,"Oil passes $100","Iran attacks 10 ships near the strait and fires on a base in Jordan."],
+    [71,"Iran offers a 60-day ceasefire","The road map pairs a phased Hormuz reopening with full sanctions relief."],
+    [82,"Trump rejects the Hormuz plan","Iran had offered to reopen the strait in seven days."],
+    [98,"No US attack before the midterms","Trump keeps the blockade in place."],
+    [107,"17 killed at Riyadh airport","The Saudi-led coalition’s toll for Houthi strikes on Oct 7–11."],
+    [118,"Brent peaks above $117","Trump threatens ‘another little epic fury’ unless Iran agrees to a deal."],
+    [9101,"Uranium unaccounted for","The IAEA says it can no longer track Iran’s enriched stockpile."],
+    [9000,"House votes to end US hostilities","The war powers resolution passes 213–208."],
+    [9003,"Iran says four tankers hit mines","Reuters could not verify the claim."]],
+  ukraine:[[1,"Coalition of the Willing meets in Paris","The UK and France pledge troops after a ceasefire."],
+    [2,"Geneva trilateral talks","Military talks progress; political talks stall."],
+    [3,"Three-day truce","It expires and full combat resumes at once."],
+    [10,"Russia rejects Turkey’s ceasefire plan","Moscow holds to its Donbas demands."],
+    [9,"NATO summit in Ankara","Allies pledge $80B for 2026."],
+    [73,"US envoys meet Putin, then Zelensky","They urge three-way talks; Zelensky presses for guarantees and air defense."],
+    [74,"Trump claims an energy truce","Neither side confirms it and strikes resume within a day."],
+    [117,"Second energy truce announced","Ukraine pauses refinery strikes for two days. The Kremlin later says no agreement exists."],
+    [123,"Trump waives new Russia sanctions","The order comes 48 hours before tariffs were due to start."],
+    [130,"Putin meets Witkoff","The Kremlin says it is ready to resume three-way talks."],
+    [9100,"Donbas proposal disclosed","Zelensky says US envoys raised a withdrawal in return for NATO membership."],
+    [9101,"502 prisoners freed by each side","The exchange takes place in Belarus."],
+    [9102,"EU adopts its 22nd sanctions package","Measures now run to the end of 2029."],
+    [9103,"US guarantee made conditional","Kushner says Europe must first agree a security deal with Russia."],
+    [9000,"Christmas pause begins","The first of three planned 48-hour pauses in long-range strikes."]]};
+// Ukraine log split: diplomacy stays with diplomacy; strike and loss reports live under Strikes. Four mixed entries appear in both.
+const UA_DIPLO_IDS=new Set([1,2,3,4,10,6,7,8,11,9,52,53,54,59,60,76,73,74,75,78,80,82,84,87,91,92,105,110,111,113,117,118,120,123,130,133,9100,9101,9102,9103,9000]);
+const UA_MIXED_IDS=new Set([105,110,111,133]);
+const UA_DIPLO_EVENTS=EVENTS.ukraine.filter(e=>UA_DIPLO_IDS.has(e.id));
+const UA_BATTLE_EVENTS=EVENTS.ukraine.filter(e=>!UA_DIPLO_IDS.has(e.id)||UA_MIXED_IDS.has(e.id));
+function FullLog({t,events,label}){const[open,setOpen]=useState(false);return <div style={{margin:"12px 0 18px"}}><button onClick={()=>setOpen(o=>!o)} aria-expanded={open} style={{width:"100%",minHeight:44,borderRadius:10,border:`1px solid ${t.border}`,background:t.card,color:t.text,fontSize:13,fontWeight:600,fontFamily:FONT,cursor:"pointer"}}>{open?`Hide ${label.toLowerCase()}`:`${label} (${events.length} entries)`}</button>{open&&<div style={{marginTop:12}}><EventsTimeline t={t} events={events} label={label}/></div>}</div>;}
+function KeyTimeline({t,events,keys,label}){const rows=keys.map(([id,l,n])=>({ev:events.find(e=>e.id===id),l,n})).filter(x=>x.ev);return <><ST t={t}>📅 {label}</ST><Card t={t}>{rows.map(({ev,l,n},i)=><div key={ev.id} style={{display:"grid",gridTemplateColumns:"74px minmax(0,1fr)",gap:10,padding:"10px 14px",borderBottom:i<rows.length-1?`.5px solid ${t.sep}`:0}}><div style={{fontSize:11,fontWeight:700,color:t.sub,paddingTop:2}}>{ev.date.replace(", 2026","").replace(" 2026","")}</div><div><div style={{fontSize:13,fontWeight:700,color:t.text}}>{l}</div><div style={{fontSize:12.5,color:t.sub,lineHeight:1.5,marginTop:2}}>{n}</div></div></div>)}</Card><FullLog t={t} events={events} label="Full history"/></>;}
 
 function EventsTimeline({t,events,label}){if(!events?.length)return null;return <><ST t={t}>📅 {label??"Key Events"}</ST><ScrubTimeline t={t} events={events}/><Card t={t}>{events.map((ev,i)=><div key={ev.id} style={{display:"flex",gap:12,padding:"11px 14px",borderBottom:i<events.length-1?`.5px solid ${t.sep}`:0}}><div style={{minWidth:70,fontSize:10,fontWeight:700,color:ev.color,paddingTop:2,flexShrink:0}}>{ev.date}</div><div style={{position:"relative",display:"flex",flexDirection:"column",alignItems:"center",flexShrink:0,alignSelf:"stretch"}}><div style={{width:11,height:11,borderRadius:"50%",background:ev.color,border:`2px solid ${t.card}`,boxShadow:`0 0 0 1.5px ${ev.color}`,marginTop:3,flexShrink:0,zIndex:1}}/>{i<events.length-1&&<div style={{width:2,flex:1,background:t.sep,marginTop:2}}/>}</div><div style={{paddingBottom:i<events.length-1?4:0}}><div style={{display:"flex",alignItems:"center",gap:6,marginBottom:3}}>{ev.isUpcoming&&<Pill label="UPCOMING" color="#5b8ec8"/>}<div style={{fontSize:13,fontWeight:700,color:t.text}}>{ev.label}</div></div><div style={{fontSize:12,color:t.sub,lineHeight:1.6}}>{ev.note}</div></div></div>)}</Card></>;}
 
@@ -2357,76 +2398,6 @@ function PakAfghanMap({t}){
   </Card>;
 }
 
-const RH_IRAN = [[44, 39.4], [45, 39.2], [46.5, 38.9], [47.8, 38.5], [48.4, 37.8], [48.9, 37.5], [49.5, 37.3], [50.5, 36.9], [52, 36.7], [53.5, 36.8], [54, 37.2], [54.8, 37.4], [55.8, 38], [56.6, 38.2], [57.6, 38.2], [58.5, 37.7], [59.5, 37.5], [60.3, 36.6], [61.2, 36.1], [61.1, 35.3], [60.4, 34.1], [60.9, 33.5], [60.8, 31.4], [61.8, 31.4], [61.9, 30.9], [61.6, 29.9], [60.8, 29.8], [61.7, 28.7], [62.7, 28.3], [62.8, 27.2], [61.6, 25.8], [60.6, 25.3], [59, 25.4], [57.8, 25.6], [57.3, 25.9], [56.9, 26.6], [56.3, 26.9], [55, 26.5], [54, 26.6], [52.6, 27.4], [51.5, 28], [50.8, 28.9], [50.1, 29.9], [49, 30.3], [48.6, 30], [48.1, 30.4], [47.7, 31], [47.4, 32.5], [46.1, 33], [45.4, 33.9], [45.5, 35], [46.1, 36], [45.4, 36.6], [44.8, 37.3], [44.3, 38.3]];
-const RH_ARABIA = [[47.7, 30.05], [48.05, 30.05], [48.2, 29.6], [48.1, 29.45], [47.85, 29.4], [48.1, 29.28], [48.2, 29.0], [48.45, 28.55], [48.8, 28.05], [49.1, 27.7], [49.55, 27.35], [49.95, 27.1], [50.15, 26.65], [50.05, 26.3], [50.2, 25.95], [50.55, 25.65], [50.8, 25.2], [50.78, 24.62], [51.0, 24.56], [51.3, 24.62], [51.58, 24.62], [51.68, 25.0], [51.62, 25.32], [51.46, 25.75], [51.3, 26.12], [51.02, 25.9], [50.78, 25.55], [50.74, 25.15], [50.84, 24.6], [51.1, 24.3], [51.6, 24.3], [52.0, 24.1], [52.6, 24.15], [53.4, 24.15], [54.0, 24.25], [54.37, 24.47], [54.8, 24.75], [55.2, 25.05], [55.3, 25.28], [55.55, 25.45], [55.95, 25.8], [56.15, 26.05], [56.2, 26.25], [56.38, 26.4], [56.48, 26.25], [56.42, 26.05], [56.32, 25.8], [56.36, 25.55], [56.34, 25.3], [56.42, 25.0], [56.6, 24.6], [56.75, 24.35], [57.3, 23.85], [58.2, 23.6], [58.6, 23.62], [59.35, 22.6], [59.8, 22.35], [59.8, 21.5], [43, 21.5], [43, 30.05]];
-const RH_ISLANDS = [
-  { n: "Bahrain", p: [[50.45, 26.28], [50.62, 26.24], [50.66, 26.03], [50.6, 25.8], [50.48, 25.84], [50.44, 26.05]] },
-  { n: "Qeshm", p: [[55.3, 26.72], [55.9, 26.86], [56.28, 26.9], [56.26, 26.72], [55.85, 26.62], [55.35, 26.58]] },
-  { n: "Bubiyan", p: [[48.05, 30.02], [48.28, 29.95], [48.3, 29.6], [48.14, 29.58], [48.06, 29.8]] }
-];
-const RH_ISLETS = [
-  ["Kish", 53.98, 26.53], ["Hormuz", 56.46, 27.06], ["Larak", 56.36, 26.86],
-  ["Abu Musa", 55.03, 25.87], ["Gt Tunb", 55.3, 26.25], ["Sirri", 54.55, 25.9], ["Failaka", 48.33, 29.44]
-];
-const RH_BORDERS = [
-  [[43, 30.05], [46.55, 29.1]],
-  [[46.55, 29.1], [47.15, 30.05], [48.05, 30.05]],
-  [[46.55, 29.1], [47.45, 28.99], [48.45, 28.55]],
-  [[50.78, 24.62], [51.58, 24.62]],
-  [[51.6, 24.3], [53.5, 23.0], [55.2, 22.7]],
-  [[55.2, 22.7], [55.55, 24.0], [55.8, 24.25], [56.05, 24.07], [56.2, 24.9], [56.05, 25.0]],
-  [[55.95, 25.98], [56.32, 25.92]]
-];
-const RH_MINOR = [
-  ["Kuwait", 47.25, 29.35], ["Qatar", 51.2, 24.95], ["Bahrain", 50.05, 26.1], ["Musandam", 56.9, 26.25]
-];
-const RH_WEST = [[43, 40.5], [44, 39.4], [44.3, 38.3], [44.8, 37.3], [45.4, 36.6], [46.1, 36], [45.5, 35], [45.4, 33.9], [46.1, 33], [47.4, 32.5], [47.7, 31], [48.1, 30.4], [47, 30.1], [43, 30.1]];
-const RH_EAST = [[61.6, 25.8], [62.8, 27.2], [62.7, 28.3], [63.5, 28.3], [63.5, 24], [60.6, 25.3]];
-const RH_KIND = {
-  kinetic: { c: "#ff4a35", label: "Strike", tag: "t-kin" },
-  nuclear: { c: "#d4407a", label: "Nuclear", tag: "t-nuc" },
-  energy: { c: "#e0a441", label: "Energy", tag: "t-nrg" },
-  allied: { c: "#79c6d8", label: "Allied hit", tag: "t-dip" },
-  sea: { c: "#4dd98f", label: "Blockade", tag: "t-sea" },
-  diplo: { c: "#79c6d8", label: "Diplomacy", tag: "t-dip" }
-};
-const RH_COAST_ARC = [
-  [48.1, 30.4],
-  [49, 30.3],
-  [50.1, 29.9],
-  [50.8, 28.9],
-  [51.5, 28],
-  [52.6, 27.4],
-  [54, 26.6],
-  [55, 26.5],
-  [56.3, 26.9],
-  [56.9, 26.6],
-  [57.3, 25.9],
-  [57.8, 25.6],
-  [59, 25.4],
-  [60.6, 25.3],
-  [61.6, 25.8]
-];
-const RH_DEPTHS = [
-  [[48.6, 29.9], [50, 28.8], [51.6, 27.5], [53.2, 26.6], [54.8, 25.9], [56, 25.9], [56.6, 26]],
-  [[49.4, 29.6], [50.8, 28.4], [52.4, 27.2], [54, 26.4], [55.4, 26], [56.3, 26.2]],
-  [[56.9, 25.4], [58.2, 24.6], [59.6, 24], [61, 23.4]]
-];
-const RH_WATER = [
-  ["Persian Gulf", 51.4, 27.6],
-  ["Gulf of Oman", 58.6, 24.6],
-  ["Caspian Sea", 51, 38.6],
-  ["Arabian Sea", 61.2, 22.8]
-];
-const RH_LANDS = [
-  ["Iran", 54, 32.5],
-  ["Saudi Arabia", 46.4, 25],
-  ["Iraq", 44.4, 32.4],
-  ["Oman", 57.2, 22.6],
-  ["U.A.E.", 54.6, 23.4],
-  ["Pakistan", 62.4, 26.6],
-  ["Turkey", 43.6, 38.6]
-];
 const RH_CONTACTS = [
   { n: "Trump — threatens to bomb Oman", la: 22.9, lo: 58.2, k: "diplo", d: "17 Aug", x: "Trump said he would bomb Oman if it 'gets in the way' of US efforts to reopen Hormuz, while separately calling US annexation of the strait 'a great idea' and claiming 'total control.' First direct US military threat against a Gulf state other than Iran in this crisis." },
   { n: "Iran-Oman shipping agreement reported", la: 23.6, lo: 58.6, k: "diplo", d: "17 Aug", x: "Iran's Foreign Ministry said Tehran reached an agreement with Oman on future Hormuz shipping-management arrangements, announced the same day Trump threatened to bomb Oman — an apparent contradiction in how each side characterizes Muscat's position. No further terms disclosed." },
@@ -2547,234 +2518,7 @@ const RH_CONTACTS = [
   { n: "IRGC says supertanker hit mine; CENTCOM says US controls strait", la: 26.62, lo: 56.5, k: "sea", d: "17 Oct", x: "The IRGC said a tanker carrying more than 2 million barrels exploded after hitting a naval mine on an unauthorised route, a single-source claim; CENTCOM chief Cooper said the strait is controlled by the US and partners and that about 400 ships passed in a week. A tanker was also hit by an RPG about 78 nautical miles north-east of Jubail. Marker placed at the strait’s narrowest point — Asharq Al-Awsat, Al Jazeera." },
   { n: "IRGC says tankers hit mines; one or two vessels, unconfirmed", la: 26.62, lo: 56.5, k: "sea", d: "18 Oct", x: "The IRGC said tankers carrying about 2 million barrels caught fire after hitting naval mines; AFP described two tankers, while Middle East Eye, citing Fars, described one tanker in the southern strait on Oct 18. Iranian media said the vessels had switched off navigation systems and used an unauthorised route. No source independently confirms the mines or fires. Marker placed at the strait’s narrowest point; no coordinates were reported — Al Jazeera (AFP), Middle East Eye." },
 ];
-const RH_OFFSCOPE = [
-  { n: "Jordan \u2014 US position", brg: 292, x: "Iranian strikes on 17\u201318 July killed three US service members, the first American combat fatalities of this round since March. Missiles were also fired toward Aqaba." },
-  { n: "Egypt \u2014 port strike", brg: 210, x: "Egypt was struck for the first time on 30 July, when a drone hit two natural gas vessels at one of its ports. Cairo hosts no US strike aircraft and is not a belligerent; the attack marks the war spreading past the Gulf and Red Sea littoral into the Mediterranean approaches." },
-  { n: "Bab el-Mandeb", brg: 232, x: "Declared off limits to Saudi Arabia by the Houthis on 22 July, who then began attacking Saudi-bound tankers. Roughly 2.5M barrels a day at risk; six ships turned course." }
-,
-  { n: "Jazan refinery \u2014 Saudi Arabia", brg: 140, x: "Houthi rebels struck Saudi Aramco\u2019s Jazan refinery on 9 August, widening the conflict beyond the core Hormuz shipping dispute into direct attacks on Saudi energy infrastructure." },
-  { n: "Yanbu and Taif — Saudi Arabia", brg: 170, x: "On 24 September the Saudi-led coalition said it intercepted six Houthi ballistic missiles aimed at Taif and the Red Sea export terminal of Yanbu, the outlet for the East-West pipeline that bypasses Hormuz. Macron said France will send soldiers, radars and air-defense systems to protect Yanbu — AP, Arab News." },
-  { n: "Riyadh refinery — Saudi Arabia", brg: 255, x: "The Houthis claimed a ballistic-missile and drone strike on Saudi Aramco’s Riyadh refinery on 3 October, with fire and a large smoke plume visible; the Saudi-led coalition called the Houthi claims ‘misleading.’ Saudi-backed forces struck Sanaa the same day and reported 97 targeting operations on the Tor al-Baha and Taiz fronts early on 4 October — Al Jazeera, ISW-CTP." },
-  { n: "Mocha \u2014 Yemen", brg: 130, x: "Houthi forces targeted Mocha port on Yemen\u2019s Red Sea coast around 9-10 August; Yemen\u2019s military separately said it thwarted a further attempted attack the same weekend." }
-];
-const RH_LON0=43,RH_LAT1=40,RH_PXLON=38,RH_PXLAT=44.444;
-const rhPx=(lo,la)=>[(lo-RH_LON0)*RH_PXLON,(RH_LAT1-la)*RH_PXLAT];
-const rhToPath=(pts)=>pts.map((p,i)=>(i?"L":"M")+rhPx(p[0],p[1]).map(n=>n.toFixed(1)).join(" ")).join("")+"Z";
-const rhOpenPath=(pts)=>pts.map((p,i)=>(i?"L":"M")+rhPx(p[0],p[1]).map(n=>n.toFixed(1)).join(" ")).join("");
-const RH_CTR=rhPx(56.5,26.8);
-const RH_RNG_PX=360;
-const rhListDate=(d)=>{const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};const m=/(\d{1,2}) ([A-Z][a-z]{2})/.exec(d||"");return m?MON[m[2]]*31+Number(m[1]):-1;};
-const rhContactAge=(d)=>{const MON={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};const m=/(\d{1,2}) ([A-Z][a-z]{2})/.exec(d||"");if(!m)return null;const dt=new Date(Date.UTC(2026,MON[m[2]],Number(m[1])));return Math.floor((REPORT_NOW-dt)/86400000);};
-const rhBearingOf=(lo,la)=>{const[x,y]=rhPx(lo,la);const dx=x-RH_CTR[0],dy=y-RH_CTR[1];return(Math.atan2(dy,dx)*180/Math.PI+360)%360;};
-const RH_BEARINGS=RH_CONTACTS.map(c=>rhBearingOf(c.lo,c.la));
-const rhEase=(t)=>1-(1-t)*(1-t);
 // --- Hormuz shipping-lane corridor (inbound/outbound traffic separation scheme) ---
-const RH_LANE_SPINE=[[59.6,23.9],[58.2,24.7],[57.3,25.5],[56.75,26.15],[56.32,26.45],[55.5,26.35],[54.2,26.2],[52.6,27.1],[51.2,28.2],[50.0,28.9]];
-const RH_LANE_INBOUND=RH_LANE_SPINE.map(([lo,la])=>[lo,la+0.16]);
-const RH_LANE_OUTBOUND=RH_LANE_SPINE.map(([lo,la])=>[lo,la-0.16]);
-const RH_STRAIT=rhPx(56.35,26.45);
-const RH_SHAPES={
-  kinetic:(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${r*2} 0a${r} ${r} 0 1 0 ${-r*2} 0Z`,
-  nuclear:(x,y,r)=>Array.from({length:6},(_,i)=>{const a=(i*60-90)*Math.PI/180;return`${i?"L":"M"}${(x+Math.cos(a)*r*1.15).toFixed(1)} ${(y+Math.sin(a)*r*1.15).toFixed(1)}`;}).join("")+"Z",
-  energy:(x,y,r)=>`M${x} ${y-r*1.25}L${x+r*1.15} ${y+r*0.85}L${x-r*1.15} ${y+r*0.85}Z`,
-  allied:(x,y,r)=>`M${x-r} ${y-r}H${x+r}V${y+r}H${x-r}Z`,
-  sea:(x,y,r)=>`M${x} ${y-r*1.3}L${x+r*1.15} ${y}L${x} ${y+r*1.3}L${x-r*1.15} ${y}Z`,
-  diplo:(x,y,r)=>`M${x-r} ${y-r}H${x+r}V${y+r}H${x-r}Z`
-};
-const rhShape=(k,x,y,r)=>(RH_SHAPES[k]||RH_SHAPES.kinetic)(x,y,r);
-
-
-function RHRadarMap({t}){
-  const DEEP="#07161c",PANEL="#0d2731",INK="#040e12",LAND="#141f18",LANDHI="#2c4034",LINE="#1b3d47",PAPER="#ece0c6",PAPERDIM="#8ba0a6",PAPERFAINT="#5b7178",PHOSPHOR="#4dd98f",ICE="#79c6d8",AMBER="#e0a441",MAGENTA="#d4407a",ALARM="#ff4a35";
-  const MODES=["all","kinetic","nuclear","energy","allied","sea"];
-  const[sel,setSel]=useState(null);
-  const[sweepOn,setSweepOn]=useState(true);
-  const[listOpen,setListOpen]=useState(false);
-  const[mode,setMode]=useState(0);
-  const filter=MODES[mode];
-  const[timeWindow,setTimeWindow]=useState("recent");
-  const RH_WINDOW_DAYS=14;
-  const rotRef=useRef(null);
-  const pingRefs=useRef([]);
-  const brgRef=useRef(null);
-  const lastAngle=useRef(0);
-  const sweepOnRef=useRef(sweepOn);
-  sweepOnRef.current=sweepOn;
-  const activePings=useRef([]);
-
-  useEffect(()=>{
-    let raf;
-    const duration=7500;
-    const started=performance.now();
-    function tick(now){
-      const elapsed=(now-started)%duration;
-      const a=(elapsed/duration)*360;
-      if(sweepOnRef.current){
-        rotRef.current?.setAttribute("transform",`rotate(${a} ${RH_CTR[0]} ${RH_CTR[1]})`);
-        if(brgRef.current) brgRef.current.textContent=String(Math.round(a)).padStart(3,"0")+"\u00b0";
-        const prev=lastAngle.current;
-        RH_BEARINGS.forEach((ca,i)=>{
-          const crossed=prev<=a?ca>prev&&ca<=a:ca>prev||ca<=a;
-          if(!crossed) return;
-          activePings.current.push({idx:i,start:now});
-        });
-        lastAngle.current=a;
-        if(activePings.current.length){
-          const pingDuration=1500;
-          const still=[];
-          for(const p of activePings.current){
-            const pt=(now-p.start)/pingDuration;
-            const node=pingRefs.current[p.idx];
-            if(pt>=1||!node) continue;
-            const eased=rhEase(pt);
-            node.setAttribute("r",String(4+eased*16));
-            node.style.opacity=String(.95*(1-eased));
-            still.push(p);
-          }
-          activePings.current=still;
-        }
-      }
-      raf=requestAnimationFrame(tick);
-    }
-    raf=requestAnimationFrame(tick);
-    return()=>cancelAnimationFrame(raf);
-  },[]);
-
-  const zoneD=rhOpenPath(RH_COAST_ARC)+RH_COAST_ARC.map(([lo,la])=>[lo+.42,la-.42]).reverse().map(p=>"L"+rhPx(p[0],p[1]).join(" ")).join("")+"Z";
-  const st=rhPx(56.35,26.05);
-
-  return <Card t={t} style={{padding:"12px 8px 8px",background:PANEL,border:`1px solid ${LINE}`}}>
-    <div style={{padding:"0 6px 6px",display:"flex",alignItems:"baseline",justifyContent:"space-between",flexWrap:"wrap",gap:4}}>
-      <div style={{fontSize:12,fontWeight:700,color:PAPER}}>📡 Iran Watch — Radar Scope</div>
-      <button onClick={()=>setListOpen(v=>!v)} aria-expanded={listOpen} style={{background:"none",border:"none",cursor:"pointer",padding:0,fontSize:9,color:listOpen?ICE:PAPERFAINT,fontFamily:"monospace",textDecoration:"underline",textUnderlineOffset:2}}>{RH_CONTACTS.length+RH_OFFSCOPE.length} contacts {listOpen?"▲":"▼"}</button>
-    </div>
-    <div style={{padding:"0 6px 8px",fontSize:10.5,color:PAPERDIM,lineHeight:1.6}}>Every marker is a location struck, blockaded or contested since Operation Epic Fury opened the war Feb 28. Showing the last 14 days by default — tap All Time for the full history. The sweep runs continuously; contacts ping as it passes them. Tap any contact for its dossier.</div>
-    {listOpen&&<div style={{margin:"0 6px 8px",border:`1px solid ${LINE}`,borderRadius:6,maxHeight:170,overflowY:"auto",background:INK}}>
-      {[...RH_CONTACTS].map((c,idx)=>({c,idx})).sort((a,b)=>rhListDate(b.c.d)-rhListDate(a.c.d)).map(({c,idx})=>{
-        const k=RH_KIND[c.k];const isSel=sel?.kind==="contact"&&sel.i===idx;
-        return <button key={c.n} onClick={()=>{setSel({kind:"contact",i:idx});setListOpen(false);}} style={{display:"flex",alignItems:"center",gap:6,width:"100%",textAlign:"left",background:isSel?"rgba(121,198,216,.12)":"none",border:"none",borderBottom:`1px solid ${LINE}`,cursor:"pointer",padding:"5px 8px",fontFamily:FONT}}>
-          <span style={{width:6,height:6,borderRadius:"50%",background:k.c,flexShrink:0}}/>
-          <span style={{fontSize:10,color:isSel?PAPER:PAPERDIM,flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{c.n}</span>
-          <span style={{fontSize:8.5,color:PAPERFAINT,fontFamily:"monospace",flexShrink:0}}>{c.d}</span>
-        </button>;})}
-      <div style={{fontSize:8,color:PAPERFAINT,padding:"5px 8px",fontFamily:"monospace",letterSpacing:".04em"}}>OFF SCOPE — BEARING ONLY</div>
-      {RH_OFFSCOPE.map((o,idx)=>{const isSel=sel?.kind==="off"&&sel.i===idx;
-        return <button key={o.n} onClick={()=>{setSel({kind:"off",i:idx});setListOpen(false);}} style={{display:"flex",alignItems:"center",gap:6,width:"100%",textAlign:"left",background:isSel?"rgba(121,198,216,.12)":"none",border:"none",borderBottom:`1px solid ${LINE}`,cursor:"pointer",padding:"5px 8px",fontFamily:FONT}}>
-          <span style={{width:6,height:6,borderRadius:"50%",background:PAPERFAINT,flexShrink:0}}/>
-          <span style={{fontSize:10,color:isSel?PAPER:PAPERDIM,flex:1,minWidth:0,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{o.n}</span>
-          <span style={{fontSize:8.5,color:PAPERFAINT,fontFamily:"monospace",flexShrink:0}}>{String(o.brg).padStart(3,"0")}°</span>
-        </button>;})}
-    </div>}
-    <div style={{padding:"0 6px 8px",display:"flex",gap:8,alignItems:"center"}}>
-      <button onClick={()=>setSweepOn(s=>!s)} style={{fontSize:9,fontFamily:"monospace",padding:"4px 9px",borderRadius:4,cursor:"pointer",background:sweepOn?PHOSPHOR:"transparent",color:sweepOn?INK:PAPERDIM,border:`1px solid ${sweepOn?PHOSPHOR:LINE}`}}>Sweep</button>
-      <button onClick={()=>setMode(m=>(m+1)%MODES.length)} style={{fontSize:9,fontFamily:"monospace",padding:"4px 9px",borderRadius:4,cursor:"pointer",background:"transparent",color:PAPERDIM,border:`1px solid ${LINE}`}}>{filter==="all"?"All":RH_KIND[filter].label}</button>
-      <button onClick={()=>setTimeWindow(w=>w==="recent"?"all":"recent")} style={{fontSize:9,fontFamily:"monospace",padding:"4px 9px",borderRadius:4,cursor:"pointer",background:timeWindow==="all"?ICE:"transparent",color:timeWindow==="all"?INK:PAPERDIM,border:`1px solid ${timeWindow==="all"?ICE:LINE}`}}>{timeWindow==="recent"?`Last ${RH_WINDOW_DAYS}d`:"All Time"}</button>
-      <div style={{marginLeft:"auto",fontSize:8.5,fontFamily:"monospace",color:PAPERFAINT,textAlign:"right",lineHeight:1.5}}>
-        BRG <span ref={brgRef} style={{color:PHOSPHOR}}>000°</span> · RNG <span style={{color:PHOSPHOR}}>900 KM</span>
-      </div>
-    </div>
-    <div style={{width:"100%",overflow:"hidden",borderRadius:6,background:`radial-gradient(ellipse at 62% 62%,rgba(30,90,105,.20),transparent 62%),${DEEP}`}}>
-    <svg viewBox="0 0 760 800" style={{width:"100%",height:"auto",display:"block"}} role="img" aria-label="Radar plot of Iran and the Persian Gulf showing struck and contested locations">
-      <defs>
-        <linearGradient id="rhsweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor={PHOSPHOR} stopOpacity=".26"/><stop offset="100%" stopColor={PHOSPHOR} stopOpacity="0"/></linearGradient>
-        <filter id="rhglow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        <radialGradient id="rhspot" cx="50%" cy="50%" r="50%"><stop offset="0%" stopColor={ICE} stopOpacity=".20"/><stop offset="55%" stopColor={ICE} stopOpacity=".07"/><stop offset="100%" stopColor={ICE} stopOpacity="0"/></radialGradient>
-        <linearGradient id="rhlane" x1="1" y1="0" x2="0" y2="0"><stop offset="0%" stopColor={ICE} stopOpacity=".05"/><stop offset="42%" stopColor={ICE} stopOpacity=".22"/><stop offset="100%" stopColor={ICE} stopOpacity=".05"/></linearGradient>
-      </defs>
-      <g>{Array.from({length:10},(_,k)=>44+k*2).map(lo=>{const a=rhPx(lo,40),b=rhPx(lo,22);return <line key={"v"+lo} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="rgba(120,190,205,.10)" strokeWidth=".5"/>;})}
-      {Array.from({length:8},(_,k)=>24+k*2).map(la=>{const a=rhPx(43,la),b=rhPx(63,la);return <line key={"h"+la} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="rgba(120,190,205,.10)" strokeWidth=".5"/>;})}</g>
-      <g>
-        <path d={rhToPath(RH_WEST)} fill="#1a251d" stroke="#43604b" strokeWidth="1.15"/>
-        <path d={rhToPath(RH_ARABIA)} fill="#1a251d" stroke="#43604b" strokeWidth="1.15"/>
-        <path d={rhToPath(RH_EAST)} fill="#1a251d" stroke="#43604b" strokeWidth="1.15"/>
-        <path d={rhToPath(RH_IRAN)} fill="#20301f" stroke="#4d6b4f" strokeWidth="1.3"/>
-        {RH_ISLANDS.map(is=><path key={is.n} d={rhToPath(is.p)} fill="#1e2a20" stroke="#4a6752" strokeWidth=".9"/>)}
-        {RH_ISLETS.map(([n,lo,la])=>{const q=rhPx(lo,la);return <circle key={n} cx={q[0]} cy={q[1]} r="2.1" fill="#1e2a20" stroke="#4a6752" strokeWidth=".8"/>;})}
-        {RH_BORDERS.map((b,i)=><path key={"b"+i} d={rhOpenPath(b)} fill="none" stroke="rgba(160,185,160,.22)" strokeWidth=".7" strokeDasharray="4 5"/>)}
-      </g>
-      <g>{[120,240,360].map((r,i)=><g key={r}><circle cx={RH_CTR[0]} cy={RH_CTR[1]} r={r} fill="none" stroke="rgba(77,217,143,.16)" strokeWidth=".6"/><text x={RH_CTR[0]+4} y={RH_CTR[1]-r+11} fontSize="7.5" fill="rgba(77,217,143,.5)" letterSpacing=".1em" fontFamily="monospace">{(i+1)*300} KM</text></g>)}</g>
-      <g ref={rotRef} style={{opacity:sweepOn?1:0,transition:"opacity .3s"}}>
-        <path d={`M${RH_CTR[0]} ${RH_CTR[1]} L${RH_CTR[0]+RH_RNG_PX} ${RH_CTR[1]-46} A${RH_RNG_PX} ${RH_RNG_PX} 0 0 1 ${RH_CTR[0]+RH_RNG_PX} ${RH_CTR[1]+46} Z`} fill="url(#rhsweep)"/>
-        <line x1={RH_CTR[0]} y1={RH_CTR[1]} x2={RH_CTR[0]+RH_RNG_PX} y2={RH_CTR[1]} stroke={PHOSPHOR} strokeWidth={1} opacity=".55"/>
-      </g>
-      <g>
-        <path d={zoneD} fill={MAGENTA} opacity=".07"/>
-        <path d={rhOpenPath(RH_COAST_ARC)} fill="none" stroke={MAGENTA} strokeWidth="1.4" strokeDasharray="7 5" opacity=".85"/>
-        {RH_DEPTHS.map((dp,i)=><path key={i} d={rhOpenPath(dp)} fill="none" stroke="rgba(121,198,216,.13)" strokeWidth=".75"/>)}
-      </g>
-      <g aria-hidden="true">
-        <ellipse cx={RH_STRAIT[0]} cy={RH_STRAIT[1]} rx={132} ry={104} fill="url(#rhspot)"/>
-        <path d={rhOpenPath(RH_LANE_SPINE)} fill="none" stroke="url(#rhlane)" strokeWidth="17" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d={rhOpenPath(RH_LANE_INBOUND)} fill="none" stroke={ICE} strokeWidth="1.5" strokeDasharray="14 34" strokeLinecap="round" opacity=".85" style={{animation:"laneFlow 2.6s linear infinite"}}/>
-        <path d={rhOpenPath(RH_LANE_OUTBOUND)} fill="none" stroke={PHOSPHOR} strokeWidth="1.5" strokeDasharray="14 34" strokeLinecap="round" opacity=".7" style={{animation:"laneFlowRev 3.1s linear infinite"}}/>
-        <path d={rhOpenPath(RH_LANE_SPINE)} fill="none" stroke={ICE} strokeWidth=".6" strokeDasharray="2 6" opacity=".35"/>
-        {[[57.9,24.95,"in"],[52.4,27.35,"out"]].map(([lo,la,dir])=>{const q=rhPx(lo,la);const flip=dir==="out";return <g key={dir} transform={`translate(${q[0]},${q[1]}) rotate(${flip?-32:148})`}><path d="M0 -5 L9 0 L0 5 Z" fill={flip?PHOSPHOR:ICE} opacity=".85"/></g>;})}
-        <line x1={RH_STRAIT[0]} y1={RH_STRAIT[1]-16} x2={RH_STRAIT[0]+26} y2={RH_STRAIT[1]-42} stroke={ICE} strokeWidth=".7" opacity=".45"/>
-        <circle cx={RH_STRAIT[0]} cy={RH_STRAIT[1]} r={17} fill="none" stroke={ICE} strokeWidth=".8" strokeDasharray="3 4" opacity=".55"/>
-        <text x={RH_STRAIT[0]+29} y={RH_STRAIT[1]-44} fontSize="8" fontFamily="monospace" letterSpacing=".14em" fill={ICE} opacity=".8">CHOKEPOINT · 21 NM</text>
-      </g>
-      <g>{RH_WATER.map(([n,lo,la])=>{const p=rhPx(lo,la);return <text key={n} x={p[0]} y={p[1]} fontStyle="italic" fontSize="11" fill={ICE} opacity=".62" letterSpacing=".09em" textAnchor="middle">{n}</text>;})}
-      {RH_LANDS.map(([n,lo,la])=>{const p=rhPx(lo,la);return <text key={n} x={p[0]} y={p[1]} fontSize="12.5" fontWeight="600" fill={PAPERDIM} letterSpacing=".2em" opacity=".75" textAnchor="middle">{n.toUpperCase()}</text>;})}
-      {RH_MINOR.map(([n,lo,la])=>{const p=rhPx(lo,la);return <text key={n} x={p[0]} y={p[1]} fontSize="8.5" fontWeight="600" fill={PAPERFAINT} letterSpacing=".16em" opacity=".85" textAnchor="middle">{n.toUpperCase()}</text>;})}
-      <line x1={rhPx(50.22,26.1)[0]} y1={rhPx(50.22,26.1)[1]} x2={rhPx(50.44,26.05)[0]} y2={rhPx(50.44,26.05)[1]} stroke={PAPERFAINT} strokeWidth=".6" opacity=".5"/>
-      <text x={st[0]+10} y={st[1]+22} fontStyle="italic" fontSize="10" fill={ICE} opacity=".62">Strait of Hormuz</text></g>
-      <g>{RH_CONTACTS.map((c,idx)=>{
-        const p=rhPx(c.lo,c.la);
-        const col=RH_KIND[c.k].c;
-        const age=rhContactAge(c.d);const inWindow=timeWindow==="all"||age===null||age<=RH_WINDOW_DAYS;const on=(filter==="all"||c.k===filter)&&inWindow;
-        const isSel=sel?.kind==="contact"&&sel.i===idx;
-        return <g key={c.n} tabIndex={on?0:-1} role="button" aria-label={`${c.n} \u2014 ${RH_KIND[c.k].label}`} style={{cursor:"pointer",opacity:on?1:.12,pointerEvents:on?"auto":"none",transition:"opacity .3s"}} onClick={()=>setSel({kind:"contact",i:idx})} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setSel({kind:"contact",i:idx});}}}>
-          <circle cx={p[0]} cy={p[1]} r={9} fill="transparent"/>
-          <circle ref={n=>{pingRefs.current[idx]=n;}} cx={p[0]} cy={p[1]} r={12} fill="none" stroke={col} strokeWidth="1.2" opacity="0"/>
-          {isSel&&<path d={rhShape(c.k,p[0],p[1],7.6)} fill="none" stroke={col} strokeWidth="1" opacity=".45"/>}
-          <path d={rhShape(c.k,p[0],p[1],isSel?5.2:3.4)} fill={col} filter="url(#rhglow)" style={{transition:"d .2s ease"}}/>
-          <text x={p[0]>560?p[0]-9:p[0]+9} y={p[1]-8} textAnchor={p[0]>560?"end":"start"} fontSize="8" letterSpacing=".08em" fill={PAPER} opacity={isSel?1:0} style={{pointerEvents:"none",paintOrder:"stroke"}} stroke={INK} strokeWidth="2.5" strokeLinejoin="round">{c.n.toUpperCase()}</text>
-        </g>;
-      })}</g>
-      <g>{RH_OFFSCOPE.map((o,i)=>{
-        const a=o.brg*Math.PI/180;
-        const x=RH_CTR[0]+Math.cos(a)*(RH_RNG_PX-8);
-        const y=RH_CTR[1]+Math.sin(a)*(RH_RNG_PX-8);
-        return <g key={o.n} tabIndex={0} role="button" aria-label={`${o.n} \u2014 off scope`} style={{cursor:"pointer"}} onClick={()=>setSel({kind:"off",i})} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setSel({kind:"off",i});}}}>
-          <circle cx={x} cy={y} r={13} fill="transparent"/>
-          <path d={`M${x-5} ${y-5} L${x+5} ${y} L${x-5} ${y+5} Z`} fill={PAPERFAINT} transform={`rotate(${o.brg} ${x} ${y})`}/>
-          <text x={x+10} y={y+3} fontSize="8" letterSpacing=".08em" fill={PAPERFAINT}>{o.n.toUpperCase()}</text>
-        </g>;
-      })}</g>
-    </svg>
-    </div>
-    <div style={{padding:"8px 6px 0",display:"flex",gap:10,flexWrap:"wrap",fontSize:8.5,color:PAPERDIM,alignItems:"center"}}>
-      {[["kinetic","Struck"],["nuclear","Nuclear site"],["energy","Energy/port"],["allied","Allied base hit"],["sea","Blockade enforcement"]].map(([k,label])=>(
-        <span key={k} style={{display:"inline-flex",alignItems:"center",gap:4,color:RH_KIND[k].c}}>
-          <svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path d={rhShape(k,5.5,5.5,3.4)} fill={RH_KIND[k].c}/></svg>{label}
-        </span>
-      ))}
-      <span style={{display:"inline-flex",alignItems:"center",gap:4,color:ICE}}>
-        <svg width="18" height="8" viewBox="0 0 18 8" aria-hidden="true"><line x1="0" y1="4" x2="18" y2="4" stroke={ICE} strokeWidth="1.5" strokeDasharray="5 4"/></svg>Hormuz shipping lane
-      </span>
-    </div>
-    <div style={{marginTop:10,padding:"11px 12px",background:INK,borderRadius:6,border:`1px solid ${LINE}`,minHeight:70}}>
-      {!sel&&<div style={{fontSize:11,color:PAPERFAINT,fontStyle:"italic"}}>No contact selected. Tap a marker on the plot above.</div>}
-      {sel?.kind==="contact"&&(()=>{const c=RH_CONTACTS[sel.i];const k=RH_KIND[c.k];return <>
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:5,flexWrap:"wrap",gap:6}}>
-          <span style={{fontSize:9,fontWeight:700,color:k.c,textTransform:"uppercase",letterSpacing:".06em"}}>{k.label}</span>
-          <span style={{fontSize:8.5,color:PAPERFAINT,fontFamily:"monospace"}}>FIRST STRUCK {c.d.toUpperCase()}</span>
-        </div>
-        <div style={{fontSize:13,fontWeight:700,color:PAPER,marginBottom:3}}>{c.n}</div>
-        <div style={{fontSize:9,color:PAPERFAINT,fontFamily:"monospace",marginBottom:7}}>{c.la.toFixed(2)}°N   {c.lo.toFixed(2)}°E</div>
-        <div style={{fontSize:11.5,color:PAPERDIM,lineHeight:1.6}}>{c.x}</div>
-      </>;})()}
-      {sel?.kind==="off"&&(()=>{const o=RH_OFFSCOPE[sel.i];return <>
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:5,flexWrap:"wrap",gap:6}}>
-          <span style={{fontSize:9,fontWeight:700,color:PAPERFAINT,textTransform:"uppercase",letterSpacing:".06em"}}>Off scope</span>
-          <span style={{fontSize:8.5,color:PAPERFAINT,fontFamily:"monospace"}}>BEARING {String(o.brg).padStart(3,"0")}°</span>
-        </div>
-        <div style={{fontSize:13,fontWeight:700,color:PAPER,marginBottom:7}}>{o.n}</div>
-        <div style={{fontSize:11.5,color:PAPERDIM,lineHeight:1.6}}>{o.x}</div>
-      </>;})()}
-    </div>
-  </Card>;
-}
 
 function IranSection({t,initialTab}){
   const TABS=SECTION_TAB_LISTS.iran;
@@ -2826,7 +2570,6 @@ function IranSection({t,initialTab}){
           </div>
         </div>}
       </div>
-      <RHRadarMap t={t}/>
       <ConflictOverviewCard conflict={conflict} t={t}/>
       <Hero t={t} style={{borderLeft:"4px solid #8b5cf6"}}>
         <div style={{fontSize:11,color:"rgba(255,255,255,.4)",textTransform:"uppercase",letterSpacing:".08em",marginBottom:10}}>🚢 War Reignited at Hormuz — Six Gaps Still Unbridged</div>
@@ -2844,10 +2587,10 @@ function IranSection({t,initialTab}){
     </div>}
     {tab==="timeline"&&<div>
       <Hero t={t} style={{borderLeft:"4px solid #8b5cf6"}}>
-        <div style={{fontSize:11,color:"rgba(255,255,255,.4)",textTransform:"uppercase",letterSpacing:".08em",marginBottom:8}}>📅 US-Iran War 2026 — Full Timeline</div>
-        <div style={{fontSize:12,color:"rgba(255,255,255,.65)",lineHeight:1.6}}>From Operation Epic Fury (Feb 28) through the Islamabad MoU — whose 60-day window expired Aug 16 with no resolution — the brief diplomatic opening (Iran-Oman shipping route, CENTCOM's mine-free declaration), and into the current re-escalation: the Larak Island strike and the Jordan/UAE/tanker exchange that followed — and, on Sep 22–23, the first US–Iran envoy talks at the UN General Assembly and Iran’s 60-day ceasefire road map, followed by Araghchi’s seven-day Hormuz reopening plan on Sep 24–25, which Trump rejected on Sep 26; Tehran said it would await the formal US answer via mediators, on Sep 29 Araghchi met Qatari mediators in New York to discuss an amended proposal, and on Sep 30 Iran received Washington’s formal reply, with the two sides reportedly agreeing on the steps but not their sequence. In early October tanker strikes resumed, Washington sent a third carrier group and convened its security team at Camp David, and on Oct 4 Ghalibaf said the strait stays closed until Iran’s seven conditions are met; on Oct 9 Trump said there would be no US attack before the Nov 3 midterms, and on Oct 13 Iran said it is finalising its response to US comments while Trump said he will decide ‘very soon.’</div>
+        <div style={{fontSize:11,color:"rgba(255,255,255,.4)",textTransform:"uppercase",letterSpacing:".08em",marginBottom:8}}>📅 US-Iran War 2026</div>
+        <div style={{fontSize:12,color:"rgba(255,255,255,.65)",lineHeight:1.6}}>The war began on Feb 28. A June deal lapsed in August, and talks since then have not reopened the Strait of Hormuz.</div>
       </Hero>
-      <EventsTimeline t={t} events={events} label="US-Iran War Timeline"/>
+      <KeyTimeline t={t} events={events} keys={KEY_EVENTS.iran} label="Turning points, 2026"/>
     </div>}
     
 
@@ -4397,7 +4140,8 @@ function NavBurst({flash}){
 }
 
 const FAQ_ITEMS=[
-  {q:"How often is this updated?",a:"Twice daily, by 8:00 PM EST."},
+  {q:"How often is this updated?",a:"Regularly, but not on a fixed schedule. The date at the top of the page shows the latest update, and individual figures carry their own dates."},
+  {q:"What does the ‘Top risk’ label mean?",a:"It is the highest level on the risk board under Great Powers → Escalation & Vectors. The levels are editorial assessments, not official ratings."},
   {q:"Who built this?",a:"Dylan Fuqua (@fuquad08)."},
   {q:"What is this?",a:"An unclassified OSINT dashboard tracking active and simmering conflicts worldwide — casualties, displacement, and daily developments across each theater."},
   {q:"Where does the data come from?",a:"Open-source reporting and public statements compiled and summarized manually each cycle."},
@@ -4418,7 +4162,7 @@ function FaqModal({open,onClose,t}){
         </div>)}
       </div>
       <div style={{marginTop:16,paddingTop:12,borderTop:`1px solid ${t.sep}`,fontSize:10,color:t.sub,letterSpacing:".03em",textAlign:"center"}}>
-        Unclassified · OSINT · Updated 2x daily by 8:00 PM EST · @fuquad08
+        Unclassified · OSINT · Updated regularly; see the date above · @fuquad08
       </div>
       <div style={{marginTop:6,fontSize:9,color:t.sub,opacity:.6,letterSpacing:".04em",textAlign:"center"}}>
         Build #{BUILD_NUMBER}
@@ -4443,7 +4187,8 @@ export default function Dashboard({initialView,initialSection,initialTab}={}){
   const t={...(dark?DARK:LIGHT),isLandscape,isMobile};
   const touchStartX=useRef(null);
   const criticalCount=NEWS.filter(n=>n.severity==="critical").slice(0,5).length;
-  const _tp=Math.min(99,criticalCount*12+NEWS.filter(n=>n.severity==="major").length*5+NEWS.filter(n=>n.severity==="watch").length*2);const threatLevel=_tp>=80?{color:"#ef4444",label:"CRITICAL",pct:_tp}:_tp>=60?{color:"#f97316",label:"SEVERE",pct:_tp}:_tp>=35?{color:"#eab308",label:"HIGH",pct:_tp}:{color:"#22c55e",label:"ELEVATED",pct:_tp};
+  // Header alert = the highest level on the reviewed risk board, never a count of stories.
+  const topRisk=["LOW","MODERATE","ELEVATED","SEVERE","CRITICAL"].reduce((best,level)=>ESCALATION_RISKS.find(r=>r.level===level)||best,ESCALATION_RISKS[0]);
 
   useEffect(()=>{const handler=e=>{if((e.metaKey||e.ctrlKey)&&e.key==="k"){e.preventDefault();setPaletteOpen(p=>!p);}};window.addEventListener("keydown",handler);return()=>window.removeEventListener("keydown",handler);},[]);
 
@@ -4464,14 +4209,14 @@ export default function Dashboard({initialView,initialSection,initialTab}={}){
     <div style={{background:t.isDark?"#0d0f12":t.card,borderBottom:`1px solid ${t.border}`,position:"sticky",top:0,zIndex:100}}>
       <div style={{background:t.isDark?"#0a0c0f":"#ede8e0",color:t.sub,fontSize:8,fontWeight:800,letterSpacing:".18em",padding:"4px 12px",fontFamily:FONT_MONO,textTransform:"uppercase",display:"flex",alignItems:"center",justifyContent:"space-between",borderBottom:`1px solid ${t.border}`}}>
         <span>Unclassified · OSINT</span>
-        <span style={{color:threatLevel.color,fontWeight:800,letterSpacing:".1em"}}>{threatLevel.label}</span>
+        <span title={`Highest level on the risk board: ${topRisk.theater}`} style={{color:t.isDark?({SEVERE:"#f87171",CRITICAL:"#f87171"}[topRisk.level]||topRisk.color):topRisk.color,fontWeight:800,letterSpacing:".1em"}}>Top risk: {topRisk.level}</span>
       </div>
       <div style={{padding:"14px 12px 10px"}}>
         <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",gap:12,flexWrap:t.isLandscape?"nowrap":"wrap"}}>
           <div style={{flex:1,minWidth:0}}>
             <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:4}}>
               <span style={{width:7,height:7,borderRadius:"50%",background:"#ef4444",display:"inline-block",animation:"blink 1.4s ease-in-out infinite",flexShrink:0}}/>
-              <h1 style={{fontFamily:FONT_DISPLAY,fontSize:t.isLandscape?22:17,fontWeight:700,color:t.text,letterSpacing:"-0.02em",margin:0,flex:1,minWidth:0,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{view==="deepdive"&&DEEP_DIVE_HEADINGS[selectedConflict]?DEEP_DIVE_HEADINGS[selectedConflict]:"World Conflict Debrief"}<span className="tt-cursor"/><span style={{position:"absolute",width:1,height:1,padding:0,margin:-1,overflow:"hidden",clip:"rect(0,0,0,0)",whiteSpace:"nowrap",border:0}}> — Global Flashpoints & Daily Intelligence. Live open-source intelligence on the world&apos;s active conflicts: Ukraine, Gaza, Iran, Taiwan, the South China Sea and the Americas. Updated twice daily.</span></h1>
+              <h1 style={{fontFamily:FONT_DISPLAY,fontSize:t.isLandscape?22:17,fontWeight:700,color:t.text,letterSpacing:"-0.02em",margin:0,flex:1,minWidth:0,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{view==="deepdive"&&DEEP_DIVE_HEADINGS[selectedConflict]?DEEP_DIVE_HEADINGS[selectedConflict]:"World Conflict Debrief"}<span className="tt-cursor"/><span style={{position:"absolute",width:1,height:1,padding:0,margin:-1,overflow:"hidden",clip:"rect(0,0,0,0)",whiteSpace:"nowrap",border:0}}> — Global Flashpoints & Daily Intelligence. Live open-source intelligence on the world&apos;s active conflicts: Ukraine, Gaza, Iran, Taiwan, the South China Sea and the Americas. Updated regularly; see the date above.</span></h1>
             </div>
             <div style={{fontFamily:FONT_MONO,fontSize:9,letterSpacing:".08em",color:t.sub,textTransform:"uppercase",display:"flex",gap:10,flexWrap:"wrap"}}>
               <span>As of {REPORT_NOW.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}).toUpperCase()}</span>

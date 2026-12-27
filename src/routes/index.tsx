@@ -51,7 +51,7 @@ export const Route = createFileRoute("/")({
               name: "How often is the Global Conflict Tracker updated?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "The dashboard is refreshed twice daily, by 8:00 PM EST, from open-source intelligence including the Ukrainian General Staff, Russian MoD, ISW, ACLED, UN OCHA, CSIS and major news outlets.",
+                text: "The dashboard is refreshed regularly from open-source intelligence including the Ukrainian General Staff, Russian MoD, ISW, ACLED, UN OCHA, CSIS and major news outlets.",
               },
             },
             {

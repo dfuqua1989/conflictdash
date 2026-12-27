@@ -95,7 +95,7 @@ const FAQ = [
   },
   {
     q: "How often is this Ukraine briefing updated?",
-    a: "Twice daily. The live dashboard is refreshed from open-source intelligence — Ukrainian General Staff, Russian MoD, ISW, ACLED and major wire reporting — and each day's assessment is archived as a dated briefing page you can read back through.",
+    a: "Regularly, without a fixed schedule. The live dashboard is refreshed from open-source intelligence — Ukrainian General Staff, Russian MoD, ISW, ACLED and major wire reporting — and each day's assessment is archived as a dated briefing page you can read back through.",
   },
 ];
 
@@ -304,8 +304,8 @@ function UkraineWarMapPage() {
         </p>
         <p style={{ fontSize: 14, lineHeight: 1.7, color: T.sub, margin: 0 }}>
           A schematic read of the Ukraine frontline — which axes are moving, which are frozen, and
-          how to interpret the live maps published by open-source analysts. Updated alongside the
-          twice-daily briefing on the main dashboard.
+          how to interpret the live maps published by open-source analysts. Updated
+          periodically, less often than the main dashboard.
         </p>
 
         <div style={{ marginTop: 20 }}>
