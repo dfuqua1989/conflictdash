@@ -18,6 +18,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as UkraineWarMapRouteImport } from './routes/ukraine-war-map'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as ApiRestrictedRouteImport } from './routes/api/restricted'
 import { Route as BackgroundBelarusRoleRussiaUkraineWarRouteImport } from './routes/background.belarus-role-russia-ukraine-war'
 import { Route as BackgroundDrcM23ConflictExplainedRouteImport } from './routes/background.drc-m23-conflict-explained'
 import { Route as BackgroundHezbollahCapabilitiesRouteImport } from './routes/background.hezbollah-capabilities'
@@ -94,6 +95,11 @@ const Char91DotwellKnownChar93OauthProtectedResourceRoute =
     path: '/.well-known/oauth-protected-resource',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiRestrictedRoute = ApiRestrictedRouteImport.update({
+  id: '/api/restricted',
+  path: '/api/restricted',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BackgroundBelarusRoleRussiaUkraineWarRoute =
   BackgroundBelarusRoleRussiaUkraineWarRouteImport.update({
     id: '/belarus-role-russia-ukraine-war',
@@ -267,6 +273,7 @@ export interface FileRoutesByFullPath {
   '/ukraine-war-map': typeof UkraineWarMapRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/api/restricted': typeof ApiRestrictedRoute
   '/background/belarus-role-russia-ukraine-war': typeof BackgroundBelarusRoleRussiaUkraineWarRoute
   '/background/drc-m23-conflict-explained': typeof BackgroundDrcM23ConflictExplainedRoute
   '/background/hezbollah-capabilities': typeof BackgroundHezbollahCapabilitiesRoute
@@ -306,6 +313,7 @@ export interface FileRoutesByTo {
   '/ukraine-war-map': typeof UkraineWarMapRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/api/restricted': typeof ApiRestrictedRoute
   '/background/belarus-role-russia-ukraine-war': typeof BackgroundBelarusRoleRussiaUkraineWarRoute
   '/background/drc-m23-conflict-explained': typeof BackgroundDrcM23ConflictExplainedRoute
   '/background/hezbollah-capabilities': typeof BackgroundHezbollahCapabilitiesRoute
@@ -346,6 +354,7 @@ export interface FileRoutesById {
   '/ukraine-war-map': typeof UkraineWarMapRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/api/restricted': typeof ApiRestrictedRoute
   '/background/belarus-role-russia-ukraine-war': typeof BackgroundBelarusRoleRussiaUkraineWarRoute
   '/background/drc-m23-conflict-explained': typeof BackgroundDrcM23ConflictExplainedRoute
   '/background/hezbollah-capabilities': typeof BackgroundHezbollahCapabilitiesRoute
@@ -387,6 +396,7 @@ export interface FileRouteTypes {
     | '/ukraine-war-map'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
+    | '/api/restricted'
     | '/background/belarus-role-russia-ukraine-war'
     | '/background/drc-m23-conflict-explained'
     | '/background/hezbollah-capabilities'
@@ -426,6 +436,7 @@ export interface FileRouteTypes {
     | '/ukraine-war-map'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
+    | '/api/restricted'
     | '/background/belarus-role-russia-ukraine-war'
     | '/background/drc-m23-conflict-explained'
     | '/background/hezbollah-capabilities'
@@ -465,6 +476,7 @@ export interface FileRouteTypes {
     | '/ukraine-war-map'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
+    | '/api/restricted'
     | '/background/belarus-role-russia-ukraine-war'
     | '/background/drc-m23-conflict-explained'
     | '/background/hezbollah-capabilities'
@@ -505,6 +517,7 @@ export interface RootRouteChildren {
   UkraineWarMapRoute: typeof UkraineWarMapRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  ApiRestrictedRoute: typeof ApiRestrictedRoute
   BriefingDateRoute: typeof BriefingDateRoute
   DeepDiveSectionRoute: typeof DeepDiveSectionRoute
   BriefingIndexRoute: typeof BriefingIndexRoute
@@ -574,6 +587,13 @@ declare module '@tanstack/react-router' {
       path: '/.well-known/oauth-protected-resource'
       fullPath: '/.well-known/oauth-protected-resource'
       preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/restricted': {
+      id: '/api/restricted'
+      path: '/api/restricted'
+      fullPath: '/api/restricted'
+      preLoaderRoute: typeof ApiRestrictedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/background/belarus-role-russia-ukraine-war': {
@@ -858,6 +878,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  ApiRestrictedRoute: ApiRestrictedRoute,
   BriefingDateRoute: BriefingDateRoute,
   DeepDiveSectionRoute: DeepDiveSectionRoute,
   BriefingIndexRoute: BriefingIndexRoute,
