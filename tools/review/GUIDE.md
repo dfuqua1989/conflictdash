@@ -22,7 +22,7 @@ Replace a whole constant by finding its VariableDeclarator and overwriting `init
 - `ESCALATION_RISKS` (levels SEVERE, HIGH, ELEVATED, MODERATE, LOW). The header shows the highest. Say "Raised from X on <date>" when a level changes.
 - `TODAYS_MOVERS`, `CONFLICTS` (summary cards), `EVENTS` (timelines), `KEY_EVENTS`, `POLITICAL_CALENDAR`, `ENERGY_DISRUPTIONS`, `NATO_FLANK_INCIDENTS`
 - `TAB_UPDATES` (the "Latest" panel of each tab): newest first, at most 6, `{d,x,s}`, no full stop at the end of `x`.
-- `BRENT_LATEST`, `NATIONAL_GAS`, `US_DIESEL…` and their chart points: confirmed settlements only.
+- `BRENT_LATEST`, `NATIONAL_GAS_LATEST`, `US_DIESEL_LATEST` and their chart points: confirmed settlements only.
 - Sweep for old dates and for text that newer events have made wrong.
 
 ## Editorial rules
