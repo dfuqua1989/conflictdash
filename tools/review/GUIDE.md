@@ -36,4 +36,4 @@ Replace a whole constant by finding its VariableDeclarator and overwriting `init
 - Eight sections, one swipeable tab row that sticks under the header. No new tabs.
 - News, key numbers and maps are open; long background text is folded.
 - No Key Figures tabs, no headline ticker, no green bar, no Iran radar, no cyber incident logs. The flag intros stay.
-- Support link and the restricted-file login stay in the footer. Do not touch `src/routes/api/restricted.ts`, `src/data/restricted-file.server.ts` or any secret.
+- Support link and the restricted file stay in the footer. Never remove, hide, encrypt or replace `public/restricted-file.jpg`, and never remove its password prompt or the `data-restricted-file` attribute. The photo is public on purpose. Do not touch `src/routes/api/restricted.ts` or any secret.

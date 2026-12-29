@@ -1,7 +1,7 @@
 import React from "react";
 import Dashboard from "../../src/components/WorldConflictDebrief.jsx";
-// Review copy only: there is no server here, so any login opens a drawn stand-in.
-const cat=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#16202e"/><circle cx="200" cy="205" r="150" fill="#22344c"/><path d="M95 330c0-70 40-105 105-105s105 35 105 105v70H95z" fill="#d98a3d"/><path d="M115 95l55 35h60l55-35c10 45 12 75 5 105-10 42-45 65-90 65s-80-23-90-65c-7-30-5-60 5-105z" fill="#e79a4b"/><path d="M128 118l28 20-24 22zM272 118l-28 20 24 22z" fill="#f6c9a0"/><ellipse cx="163" cy="185" rx="15" ry="18" fill="#f4f1d0"/><ellipse cx="237" cy="185" rx="15" ry="18" fill="#f4f1d0"/><ellipse cx="163" cy="186" rx="6" ry="15" fill="#14181f"/><ellipse cx="237" cy="186" rx="6" ry="15" fill="#14181f"/><path d="M190 212h20l-10 11z" fill="#b5534f"/><path d="M200 223c-3 14-22 14-25 3M200 223c3 14 22 14 25 3" fill="none" stroke="#7a4420" stroke-width="4" stroke-linecap="round"/></svg>`;
+// Review copy only: there is no server here, so any password opens the photo.
+import photo from "../../public/restricted-file.jpg";
 const realFetch=window.fetch.bind(window);
-window.fetch=(u,o)=>u==="/api/restricted"?Promise.resolve(new Response(JSON.stringify({photo:"data:image/svg+xml;base64,"+btoa(cat),alt:"Drawing of a cat",caption:"Review copy: any login opens this stand-in. The live site checks your login and shows your photo."}),{status:200})):realFetch(u,o);
+window.fetch=(u,o)=>u==="/api/restricted"?Promise.resolve(new Response(JSON.stringify({photo,alt:"A tabby and white cat looks out of a car window while the person holding it stares at the camera",caption:"Subject: one (1) cat, plus hostage. Threat level: severe before breakfast."}),{status:200})):realFetch(u,o);
 window.ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(Dashboard));
