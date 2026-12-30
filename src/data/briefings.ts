@@ -25,6 +25,14 @@ export interface Briefing {
 
 export const BRIEFINGS: Briefing[] = [
   {
+    date: "2026-12-29",
+    title: "US Bombs Havana Shipyard as Russian Missiles Hit Kyiv Before New Year Truce",
+    lede: "The United States bombed a naval shipyard in Havana on Dec 28, and Cuba cut its remaining diplomatic ties. Trump threatens more attacks. Russian missiles hit Kyiv hours before a New Year truce was due to begin. Putin admitted that a Russian cruise missile entered Finland. Sudan has declared Ethiopia an aggressor state.",
+    body: "Cuba: Trump says the predawn strikes destroyed a drone and missile program. President Díaz-Canel says one person was wounded and denies that Cuba has offensive weapons. US officials told lawmakers they had no evidence of an imminent Cuban attack, ABC News reports, and the UN secretary-general called the strikes a violation of international law. Ukraine: blasts were heard in Kyiv early on Dec 30, after Zelensky warned that Russia had about 70 missiles ready. At least eight people were killed on Dec 28 and at least three in Zaporizhzhia on Dec 29. A 48-hour truce was due from 21:01 GMT on Dec 30, with an exchange of 700 prisoners each. NATO: Finland shot down the Russian Kh-101 on Dec 23, and Putin blamed a malfunction. Gulf: tankers were hit near Hormuz on Dec 28 and 29, and the Houthis called for the evacuation of Saudi Red Sea ports. Brent still fell to $89.37. Gaza: the Health Ministry’s count of the dead has reached 75,000. Lebanon: Israeli strikes resumed across the south. Sudan: Khartoum recalled its ambassador from Addis Ababa, which denies helping the RSF. South Asia: Pakistan says talks with Kabul depend on verifiable action against militants.",
+    watch: "Whether Trump orders a second round against Cuba; any Cuban response; whether the New Year truce holds; Finland’s decision; and the Red Sea ports.",
+    theaters: ["Ukraine","Strait of Hormuz","Israel","Lebanon","Yemen","India-Pakistan","Sudan"],
+  },
+  {
     date: "2026-12-27",
     title: "Russian Strikes Kill 13 in Ukraine as Israel Kills Hezbollah’s Military Chief",
     lede: "The holiday pause is over. Russian attacks killed at least 13 people across Ukraine. Israel killed Hezbollah’s military chief south of Beirut and struck eastern Lebanon a day later. At least 22 US tanker aircraft have moved to Florida as Trump weighs strikes on Cuba, and Sudan accuses Ethiopia of backing a cross-border attack.",
