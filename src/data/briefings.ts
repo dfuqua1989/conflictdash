@@ -25,6 +25,14 @@ export interface Briefing {
 
 export const BRIEFINGS: Briefing[] = [
   {
+    date: "2026-12-31",
+    title: "Trump Weighs New Strikes on Iran as New Year Truce Holds in Ukraine",
+    lede: "A 48-hour New Year truce between Russia and Ukraine is in effect and appears to be holding. Trump is weighing new strikes on Iran as ships are hit in the Strait of Hormuz almost daily. The Houthis claim attacks on Saudi ports. Trump has told Congress he ordered the Havana strike on his own authority, and Cuba says no talks are under way.",
+    body: "Ukraine: the truce began at 21:01 GMT on Dec 30, hours after about 55 missiles and 350 drones hit Ukraine. Russian officials say Ukrainian drones killed at least 18 people in Lgov. Each side has freed 700 prisoners in two days. Iran: Axios and The New York Times report that Trump met his security team at Mar-a-Lago on Dec 30 about renewed operations; he had earlier said there were no immediate plans. Tehran says seven tankers struck mines in 24 hours, which is unverified. Saudi Arabia: a Houthi missile aimed at the Riyadh region was shot down on Dec 31. Oil: Brent settled at $87.03 on Dec 30 and jumped about 5% the next day. Cuba: the UN Security Council met on Dec 29 and took no action. Taiwan: Trump signed a law that speeds up arms sales, days after describing the island as part of China. Mexico: Trump says the US will start working against cartels on land. Sudan: Ethiopia accuses Sudan’s army of trying to drag it into the war. DR Congo: Ebola deaths have reached 7,184.",
+    watch: "A US decision on Iran; the end of the truce at 21:01 GMT on Jan 1; the new Congress on Jan 3; Saudi ports; and Cuba’s next step.",
+    theaters: ["Ukraine","Iran","Strait of Hormuz","Yemen","Taiwan","China","Sudan"],
+  },
+  {
     date: "2026-12-29",
     title: "US Bombs Havana Shipyard as Russian Missiles Hit Kyiv Before New Year Truce",
     lede: "The United States bombed a naval shipyard in Havana on Dec 28, and Cuba cut its remaining diplomatic ties. Trump threatens more attacks. Russian missiles hit Kyiv hours before a New Year truce was due to begin. Putin admitted that a Russian cruise missile entered Finland. Sudan has declared Ethiopia an aggressor state.",
